@@ -1,0 +1,35 @@
+---
+import styles from "./ColorPicker.module.css";
+
+const colors = [
+	{ hex: "#6750A4", label: "パープル" },
+	{ hex: "#006A6A", label: "ティール" },
+	{ hex: "#006E1C", label: "グリーン" },
+	{ hex: "#0061A4", label: "ブルー" },
+	{ hex: "#9C4146", label: "レッド" },
+	{ hex: "#7E5700", label: "アンバー" },
+	{ hex: "#6B5778", label: "モーヴ" },
+	{ hex: "#006874", label: "シアン" },
+	{ hex: "#984061", label: "ピンク" },
+	{ hex: "#5D5F5F", label: "グレー" },
+];
+
+interface Props {
+	selected: string;
+}
+
+const { selected } = Astro.props;
+---
+
+<div role="radiogroup" aria-labelledby="color-title">
+  <h2 id="color-title" class={styles.title}>テーマカラーを選んでね</h2>
+  <p class={styles.subtitle}>好きな色をタップ</p>
+  <div class={styles.grid}>
+    {colors.map(({ hex, label }) => (
+      <label class={styles.swatch} style={{ background: hex }}>
+        <input type="radio" name="color" value={hex} checked={selected === hex} required aria-label={label} class={styles.input} />
+        <span aria-hidden="true" class={styles.check}>✓</span>
+      </label>
+    ))}
+  </div>
+</div>

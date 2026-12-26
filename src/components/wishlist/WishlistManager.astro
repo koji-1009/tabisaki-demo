@@ -1,0 +1,57 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import type { Prefecture } from "../../types/index.ts";
+import PrefectureCard from "../search/PrefectureCard.astro";
+import styles from "./WishlistManager.module.css";
+
+interface Props {
+	prefectures: Prefecture[];
+}
+
+const { prefectures } = Astro.props;
+---
+
+<div id="wishlist-empty" class={styles.empty} hidden>
+  <p>行きたいリストはまだ空です</p>
+  <a href={route(["search"])} class={styles.link}>都道府県をさがす</a>
+</div>
+<div id="wishlist-items" class={styles.grid}>
+  {prefectures.map((p) => (
+    <div data-prefecture-id={p.id} class={styles.item} hidden>
+      <PrefectureCard prefecture={p} />
+      <button type="button" class={styles.remove}>リストから外す</button>
+    </div>
+  ))}
+</div>
+
+<script>
+  import { bind } from "starbind:components/wishlist/WishlistManager";
+  import {
+    getWishlist,
+    removeFromWishlist,
+    subscribeWishlist,
+  } from "../../services/wishlist.ts";
+
+  // The server renders every prefecture hidden; the list in localStorage decides which ones show.
+  const { wishlistEmpty, wishlistItems } = bind(document);
+  const items = wishlistItems.querySelectorAll<HTMLElement>("[data-prefecture-id]");
+
+  function update() {
+    const listed = getWishlist().items;
+    let count = 0;
+    for (const item of items) {
+      item.hidden = !listed.includes(item.dataset.prefectureId ?? "");
+      if (!item.hidden) count++;
+    }
+    wishlistEmpty.hidden = count > 0;
+  }
+
+  for (const item of items) {
+    item.querySelector("button")?.addEventListener("click", () => {
+      removeFromWishlist(item.dataset.prefectureId ?? "");
+    });
+  }
+
+  update();
+  subscribeWishlist(update);
+</script>

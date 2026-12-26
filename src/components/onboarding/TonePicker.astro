@@ -1,0 +1,43 @@
+---
+import type { ToneKey } from "../../types/index.ts";
+import styles from "./TonePicker.module.css";
+
+const tones: { key: ToneKey; label: string; description: string }[] = [
+	{ key: "vibrant", label: "ビビッド", description: "鮮やかで活気のある配色" },
+	{
+		key: "calm",
+		label: "おちついた",
+		description: "バランスのとれた落ち着いた配色",
+	},
+	{
+		key: "monochrome",
+		label: "モノクロ",
+		description: "色味を抑えたグレースケール",
+	},
+	{
+		key: "pastel",
+		label: "パステル",
+		description: "やさしくニュートラルな配色",
+	},
+];
+
+interface Props {
+	selected: ToneKey;
+}
+
+const { selected } = Astro.props;
+---
+
+<div role="radiogroup" aria-labelledby="tone-title">
+  <h2 id="tone-title" class={styles.title}>雰囲気を選んでね</h2>
+  <p class={styles.subtitle}>テーマのトーンを決めよう</p>
+  <div class={styles.list}>
+    {tones.map(({ key, label, description }) => (
+      <label class={styles.card}>
+        <input type="radio" name="tone" value={key} checked={selected === key} required class={styles.input} />
+        <span class={styles.label}>{label}</span>
+        <span class={styles.desc}>{description}</span>
+      </label>
+    ))}
+  </div>
+</div>

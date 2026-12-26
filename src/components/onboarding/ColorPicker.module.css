@@ -21,16 +21,14 @@
 }
 
 .swatch {
+	position: relative;
 	width: 56px;
 	height: 56px;
 	border-radius: 50%;
-	border: none;
 	cursor: pointer;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	outline: none;
-	outline-offset: 2px;
 	transition: transform 0.15s ease;
 }
 
@@ -38,13 +36,29 @@
 	transform: scale(0.9);
 }
 
-.swatchSelected {
+.swatch:has(:checked) {
 	outline: 3px solid var(--md-sys-color-on-background, #1c1b1f);
 	outline-offset: 2px;
 }
 
+.swatch:has(:focus-visible) {
+	outline: 3px dashed var(--md-sys-color-on-background, #1c1b1f);
+	outline-offset: 2px;
+}
+
+.input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
 .check {
+	visibility: hidden;
 	color: #fff;
 	font-size: 20px;
 	font-weight: 700;
+}
+
+.input:checked + .check {
+	visibility: visible;
 }

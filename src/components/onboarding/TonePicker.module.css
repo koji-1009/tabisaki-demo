@@ -19,6 +19,7 @@
 }
 
 .card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
@@ -37,10 +38,21 @@
 	transform: scale(0.97);
 }
 
-.cardSelected {
+.card:has(:checked) {
 	border-color: var(--md-sys-color-primary, #6750a4);
 	background: var(--md-sys-color-primary-container, #eaddff);
 	color: var(--md-sys-color-on-primary-container, #21005d);
+}
+
+.card:has(:focus-visible) {
+	outline: 2px solid var(--md-sys-color-on-background, #1c1b1f);
+	outline-offset: 2px;
+}
+
+.input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
 }
 
 .label {

@@ -1,5 +1,5 @@
 ---
-import SettingsPage from "../components/settings/SettingsPage";
+import SettingsPanel from "../components/settings/SettingsPanel.astro";
 import Layout from "../layouts/Layout.astro";
 import pageStyles from "../styles/page.module.css";
 import { parseUserPrefs } from "../utils/cookies.ts";
@@ -12,6 +12,6 @@ const tone = prefs?.tone ?? "vibrant";
 <Layout title="設定">
   <main class={pageStyles.main}>
     <h1 class={pageStyles.pageTitleLarge}>設定</h1>
-    <SettingsPage client:idle initialColor={color} initialTone={tone} />
+    <SettingsPanel color={color} tone={tone} />
   </main>
 </Layout>

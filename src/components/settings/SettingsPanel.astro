@@ -1,0 +1,58 @@
+---
+import type { ToneKey } from "../../types/index.ts";
+import ColorPicker from "../onboarding/ColorPicker.astro";
+import TonePicker from "../onboarding/TonePicker.astro";
+import ResetButton from "./ResetButton.astro";
+import styles from "./SettingsPanel.module.css";
+
+interface Props {
+	color: string;
+	tone: ToneKey;
+}
+
+const { color, tone } = Astro.props;
+---
+
+<form id="settings-form" autocomplete="off">
+  <section class={styles.section}>
+    <ColorPicker selected={color} />
+  </section>
+  <section class={styles.section}>
+    <TonePicker selected={tone} />
+  </section>
+  <div class={styles.actions}>
+    <button type="submit" class={styles.saveBtn}>テーマを保存</button>
+    <ResetButton />
+  </div>
+</form>
+
+<script>
+  import { actions } from "astro:actions";
+  import { bind } from "starbind:components/settings/SettingsPanel";
+  import { applyTheme, readTheme } from "../../utils/apply-theme.ts";
+
+  const { settingsForm: form } = bind(document);
+
+  form.addEventListener("change", () => {
+    const theme = readTheme(form);
+    if (theme) applyTheme(theme.color, theme.tone);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const theme = readTheme(form);
+    const button = event.submitter;
+    if (!theme || !(button instanceof HTMLButtonElement)) return;
+    button.disabled = true;
+    button.textContent = "保存中...";
+    try {
+      const { error } = await actions.preferences.save({ ...theme, onboarded: true });
+      if (error) throw error;
+      window.location.reload();
+    } catch {
+      button.disabled = false;
+      button.textContent = "テーマを保存";
+      alert("保存に失敗しました。もう一度お試しください。");
+    }
+  });
+</script>

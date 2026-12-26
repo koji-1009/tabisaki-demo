@@ -6,7 +6,7 @@ Astro 7 (SSR) + React 19 (Islands Architecture) の実装デモ。
 
 ## 検証ポイント
 
-* **Astro Islands** — ナビゲーションは純 HTML、検索・チャット等のインタラクティブ部分だけ React island として `client:load` で hydrate
+* **Astro Islands** — React island はチャットだけ（`client:load` で hydrate）。ナビゲーションと検索は純 HTML、オンボーディング・設定・行きたいリストは `.astro` + `<script>`
 * **MD3 ダイナミックテーマ** — `@material/material-color-utilities` で SSR 時に CSS 変数を生成・注入（FOUC なし）
 * **Chrome built-in AI** — Prompt API によるブラウザ内 LLM チャット。非対応ブラウザではガイド付き発見フローにフォールバック
 * **Cookie ベースのセッション** — ユーザー設定をクッキーに保存し、Middleware で SSR に反映

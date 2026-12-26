@@ -1,5 +1,5 @@
 ---
-import WishlistPage from "../components/wishlist/WishlistPage";
+import WishlistManager from "../components/wishlist/WishlistManager.astro";
 import Layout from "../layouts/Layout.astro";
 import { getPrefectures } from "../services/prefectures.ts";
 import pageStyles from "../styles/page.module.css";
@@ -10,6 +10,6 @@ const prefectures = getPrefectures();
 <Layout title="行きたいリスト">
   <main class={pageStyles.main}>
     <h1 class={pageStyles.pageTitle}>行きたいリスト</h1>
-    <WishlistPage client:idle allPrefectures={prefectures} />
+    <WishlistManager prefectures={prefectures} />
   </main>
 </Layout>

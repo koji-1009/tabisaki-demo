@@ -1,0 +1,19 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import styles from "./PathSelector.module.css";
+---
+
+<div data-panel="path" class={styles.stepPanel}>
+  <h2 class={styles.title}>行きたい都道府県は決まってる？</h2>
+  <div class={styles.buttons}>
+    <button type="submit" name="destination" value={route(["search"])} class={styles.btn}>うん！決まってる</button>
+    <button type="submit" name="step" value="activity" class={styles.btnOutline}>まだ決まってない</button>
+  </div>
+</div>
+<div data-panel="activity" class={styles.stepPanel}>
+  <h2 class={styles.title}>やりたいことは決まってる？</h2>
+  <div class={styles.buttons}>
+    <button type="submit" name="destination" value={route(["discover"])} class={styles.btn}>うん！ある程度は</button>
+    <button type="submit" name="destination" value={route(["chat"])} class={styles.btnOutline}>全然わからない</button>
+  </div>
+</div>
