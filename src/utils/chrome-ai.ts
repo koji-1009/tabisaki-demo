@@ -1,87 +1,47 @@
 // Chrome built-in AI (Prompt API)
 // API reference: https://developer.chrome.com/docs/ai/prompt-api
 
-interface LanguageModelSession {
-	prompt(input: string): Promise<string>;
-	destroy(): void;
-}
+export type AIStatus = Availability | "no-api";
 
-interface ExpectedOutput {
-	type: "text";
-	languages: string[];
-}
-
-interface LanguageModelCreateOptions {
-	systemPrompt: string;
-	expectedOutputs?: ExpectedOutput[];
-}
-
-interface LanguageModelAPI {
-	availability?: (options?: {
-		expectedOutputs?: ExpectedOutput[];
-	}) => Promise<string>;
-	capabilities?: () => Promise<{ available: string }>;
-	create(options: LanguageModelCreateOptions): Promise<LanguageModelSession>;
-}
-
-declare global {
-	// Current API (2025+): global LanguageModel object
-	const LanguageModel: LanguageModelAPI | undefined;
-
-	interface Window {
-		// Legacy API: window.ai.languageModel
-		ai?: {
-			languageModel?: LanguageModelAPI;
-		};
-	}
-}
-
-function getAPI(): LanguageModelAPI | null {
-	// Current API: global LanguageModel
-	if (typeof LanguageModel !== "undefined") return LanguageModel;
-	// Legacy fallback: window.ai.languageModel
-	if (window.ai?.languageModel) return window.ai.languageModel;
-	return null;
-}
-
-export type AIStatus =
-	"available" | "downloadable" | "downloading" | "unavailable" | "no-api";
-
-const OUTPUT_OPTIONS: ExpectedOutput[] = [{ type: "text", languages: ["ja"] }];
+// availability() and create() must receive the same options.
+// Inputs are in English (system prompt) and Japanese (user messages).
+const MODEL_OPTIONS: LanguageModelCreateCoreOptions = {
+	expectedInputs: [{ type: "text", languages: ["en", "ja"] }],
+	expectedOutputs: [{ type: "text", languages: ["ja"] }],
+};
 
 export async function checkAvailability(): Promise<AIStatus> {
+	if (typeof LanguageModel === "undefined") return "no-api";
 	try {
-		const api = getAPI();
-		if (!api) return "no-api";
-
-		let status: string;
-		if (typeof api.availability === "function") {
-			status = await api.availability({
-				expectedOutputs: OUTPUT_OPTIONS,
-			});
-		} else if (typeof api.capabilities === "function") {
-			const caps = await api.capabilities();
-			status = caps?.available ?? "no";
-		} else {
-			return "unavailable";
-		}
-
-		if (status === "readily" || status === "available") return "available";
-		if (status === "after-download" || status === "downloadable")
-			return "downloadable";
-		if (status === "downloading") return "downloading";
-		return "unavailable";
+		return await LanguageModel.availability(MODEL_OPTIONS);
 	} catch {
 		return "unavailable";
 	}
 }
 
-export async function createSession(systemPrompt: string) {
-	const api = getAPI();
-	if (!api) {
-		throw new Error("Chrome AI not available");
-	}
-	return api.create({ systemPrompt, expectedOutputs: OUTPUT_OPTIONS });
+/**
+ * Creates a session, downloading the model first when needed.
+ * A download requires user activation, so call this from a click handler
+ * unless the availability is "available".
+ */
+export function createSession(
+	systemPrompt: string,
+	options: {
+		signal: AbortSignal;
+		/** Receives the download progress from 0 to 1. */
+		onProgress?: (loaded: number) => void;
+	},
+): Promise<LanguageModel> {
+	return LanguageModel.create({
+		...MODEL_OPTIONS,
+		initialPrompts: [{ role: "system", content: systemPrompt }],
+		signal: options.signal,
+		monitor(m) {
+			m.addEventListener("downloadprogress", (e) => {
+				options.onProgress?.(e.loaded);
+			});
+		},
+	});
 }
 
 export const SYSTEM_PROMPT = `You are a Japan travel advisor. Help users find prefectures matching their interests.

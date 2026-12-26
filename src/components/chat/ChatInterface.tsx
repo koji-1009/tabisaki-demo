@@ -127,15 +127,44 @@ export default function ChatInterface({ prefectures, activities }: Props) {
 		return <StatusMessage text="チェック中..." />;
 	}
 
-	if (aiState.status === "downloading" || aiState.status === "downloadable") {
+	if (aiState.status === "downloadable") {
+		return (
+			<FallbackCard title="AIモデルの準備が必要です">
+				<p className={styles.fallbackDesc}>
+					初回のみ、Chromeの組み込みAIモデルをダウンロードします。
+					サイズが大きいため、Wi-Fiなどの接続をおすすめします。
+				</p>
+				<div className={styles.actions}>
+					<button
+						type="button"
+						className={styles.startBtn}
+						onClick={aiState.start}
+					>
+						ダウンロードして始める
+					</button>
+					<a href={route(["discover"])} className={styles.fallbackLink}>
+						ガイド付き検索を試す →
+					</a>
+				</div>
+			</FallbackCard>
+		);
+	}
+
+	if (aiState.status === "downloading") {
 		return (
 			<FallbackCard title="AIモデルを準備中...">
-				<p className={styles.fallbackDesc}>
-					{aiState.status === "downloading"
-						? "モデルをダウンロード中です。しばらくお待ちください。"
-						: "モデルのダウンロードが必要です。Chromeがバックグラウンドでダウンロードを開始します。"}
-				</p>
-				<StatusMessage text="準備ができたら自動で切り替わります..." />
+				<progress
+					className={styles.progress}
+					value={aiState.progress}
+					aria-label="モデルのダウンロード"
+				/>
+				<StatusMessage
+					text={
+						aiState.progress < 1
+							? `ダウンロード中... ${Math.floor(aiState.progress * 100)}%`
+							: "モデルを読み込んでいます..."
+					}
+				/>
 			</FallbackCard>
 		);
 	}
@@ -143,8 +172,10 @@ export default function ChatInterface({ prefectures, activities }: Props) {
 	if (aiState.status === "error") {
 		return (
 			<FallbackCard title="AIの起動に失敗しました">
-				<p className={styles.fallbackDesc}>{aiState.errorMsg}</p>
-				<div className={styles.errorActions}>
+				<p className={styles.fallbackDesc}>
+					モデルの準備中に問題が発生しました。ページを再読み込みしてください。
+				</p>
+				<div className={styles.actions}>
 					<button
 						type="button"
 						className={styles.retryBtn}
@@ -164,28 +195,21 @@ export default function ChatInterface({ prefectures, activities }: Props) {
 		return (
 			<FallbackCard title="AIチャットは利用できません">
 				<p className={styles.fallbackDesc}>
-					この機能はChromeの組み込みAI（Prompt API）を使用します。
-					Chromeをお使いの場合は、以下の手順で有効化できます。
+					{aiState.status === "no-api"
+						? "この機能はChromeの組み込みAI（Prompt API）を使用します。パソコン版のChrome 148以降でお試しください。"
+						: "お使いの端末では、Chromeの組み込みAIを利用できません。以下の条件を満たしているかご確認ください。"}
 				</p>
-				<ol className={styles.steps}>
-					<li>
-						<code className={styles.code}>
-							chrome://flags/#optimization-guide-on-device-model
-						</code>{" "}
-						を「Enabled」に変更
-					</li>
-					<li>
-						<code className={styles.code}>
-							chrome://flags/#prompt-api-for-gemini-nano
-						</code>{" "}
-						を「Enabled」に変更
-					</li>
-					<li>Chromeを再起動</li>
-				</ol>
+				{aiState.status === "unavailable" && (
+					<ul className={styles.requirements}>
+						<li>Windows 10 / 11、macOS 13以降、Linux、Chromebook Plus</li>
+						<li>空きストレージ 22GB以上</li>
+						<li>VRAM 4GB超のGPU、またはメモリ16GB以上かつ4コア以上のCPU</li>
+					</ul>
+				)}
 				<p className={styles.fallbackDesc}>
 					詳しくは{" "}
 					<a
-						href="https://developer.chrome.com/docs/ai/built-in"
+						href="https://developer.chrome.com/docs/ai/get-started"
 						target="_blank"
 						rel="noopener noreferrer"
 						className={styles.externalLink}

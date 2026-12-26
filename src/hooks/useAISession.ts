@@ -6,84 +6,68 @@ import {
 } from "../utils/chrome-ai.ts";
 
 type SessionState =
-	| {
-			status:
-				| "loading"
-				| "downloading"
-				| "downloadable"
-				| "no-api"
-				| "unavailable";
-	  }
-	| { status: "available"; session: Awaited<ReturnType<typeof createSession>> }
-	| { status: "error"; errorMsg: string };
+	| { status: "loading" | "no-api" | "unavailable" | "error" }
+	// The model needs a download, which only a user action may start
+	| { status: "downloadable"; start: () => void }
+	| { status: "downloading"; progress: number }
+	| { status: "available"; session: LanguageModel };
 
 export function useAISession(): SessionState {
 	const [state, setState] = useState<SessionState>({ status: "loading" });
 
 	useEffect(() => {
-		let cancelled = false;
-		let retries = 0;
-		const MAX_RETRIES = 60;
+		const controller = new AbortController();
+		const { signal } = controller;
+		let session: LanguageModel | undefined;
 
-		const tryCreateSession = async (): Promise<boolean> => {
+		const update = (next: SessionState) => {
+			if (!signal.aborted) setState(next);
+		};
+
+		const create = async (onProgress?: (loaded: number) => void) => {
 			try {
-				const sess = await createSession(SYSTEM_PROMPT);
-				if (!cancelled) {
-					setState({ status: "available", session: sess });
+				const created = await createSession(SYSTEM_PROMPT, {
+					signal,
+					onProgress,
+				});
+				if (signal.aborted) {
+					created.destroy();
+					return;
 				}
-				return true;
+				session = created;
+				update({ status: "available", session: created });
 			} catch {
-				return false;
+				update({ status: "error" });
 			}
 		};
 
-		const check = async () => {
-			const s = await checkAvailability();
-			if (cancelled) return;
+		const start = () => {
+			update({ status: "downloading", progress: 0 });
+			create((progress) => update({ status: "downloading", progress }));
+		};
 
-			if (s === "available") {
-				const ok = await tryCreateSession();
-				if (!ok && !cancelled) {
-					setState({
-						status: "error",
-						errorMsg: "セッションの作成に失敗しました",
-					});
-				}
-			} else if (s === "downloadable" || s === "downloading") {
-				const ok = await tryCreateSession();
-				if (ok || cancelled) return;
+		const init = async () => {
+			const availability = await checkAvailability();
+			if (signal.aborted) return;
 
-				setState({ status: s });
-				retries++;
-				if (retries >= MAX_RETRIES) {
-					if (!cancelled) {
-						setState({
-							status: "error",
-							errorMsg:
-								"モデルのダウンロードがタイムアウトしました。ページを再読み込みしてください。",
-						});
-					}
-				} else {
-					setTimeout(check, 3000);
-				}
+			if (availability === "available") {
+				await create();
+			} else if (
+				availability === "downloadable" ||
+				availability === "downloading"
+			) {
+				update({ status: "downloadable", start });
 			} else {
-				setState({ status: s });
+				update({ status: availability });
 			}
 		};
-		check();
+		init();
+
 		return () => {
-			cancelled = true;
+			controller.abort();
+			session?.destroy();
 		};
 	}, []);
-
-	// Cleanup session on unmount
-	useEffect(() => {
-		return () => {
-			if (state.status === "available") {
-				state.session.destroy();
-			}
-		};
-	}, [state]);
 
 	return state;
 }
