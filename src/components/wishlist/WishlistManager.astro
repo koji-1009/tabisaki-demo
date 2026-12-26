@@ -15,11 +15,11 @@ const { prefectures } = Astro.props;
   <p>行きたいリストはまだ空です</p>
   <a href={route(["search"])} class={styles.link}>都道府県をさがす</a>
 </div>
-<div id="wishlist-items" class={styles.grid}>
+<div id="wishlist-grid" class={styles.grid} data-prefecture-ids={prefectures.map((p) => p.id).join(" ")}>
   {prefectures.map((p) => (
-    <div data-prefecture-id={p.id} class={styles.item} hidden>
+    <div id={`wishlist-item-${p.id}`} class={styles.item} hidden>
       <PrefectureCard prefecture={p} />
-      <button type="button" class={styles.remove}>リストから外す</button>
+      <button type="button" id={`wishlist-remove-${p.id}`} class={styles.remove}>リストから外す</button>
     </div>
   ))}
 </div>
@@ -33,23 +33,20 @@ const { prefectures } = Astro.props;
   } from "../../services/wishlist.ts";
 
   // The server renders every prefecture hidden; the list in localStorage decides which ones show.
-  const { wishlistEmpty, wishlistItems } = bind(document);
-  const items = wishlistItems.querySelectorAll<HTMLElement>("[data-prefecture-id]");
+  const ui = bind(document);
+  const ids = ui.wishlistGrid.dataset.prefectureIds?.split(" ") ?? [];
 
   function update() {
     const listed = getWishlist().items;
-    let count = 0;
-    for (const item of items) {
-      item.hidden = !listed.includes(item.dataset.prefectureId ?? "");
-      if (!item.hidden) count++;
+    for (const id of ids) {
+      const item = ui.wishlistItem(id);
+      if (item) item.hidden = !listed.includes(id);
     }
-    wishlistEmpty.hidden = count > 0;
+    ui.wishlistEmpty.hidden = ids.some((id) => listed.includes(id));
   }
 
-  for (const item of items) {
-    item.querySelector("button")?.addEventListener("click", () => {
-      removeFromWishlist(item.dataset.prefectureId ?? "");
-    });
+  for (const id of ids) {
+    ui.wishlistRemove(id)?.addEventListener("click", () => removeFromWishlist(id));
   }
 
   update();
