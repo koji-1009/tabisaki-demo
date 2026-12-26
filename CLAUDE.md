@@ -38,7 +38,7 @@ Japanese prefecture discovery app built with Astro (SSR) + React (Islands).
 - **Service layer**: `src/services/` abstracts data access.
 - **Cookie-first session**: `user_prefs` cookie stores color/tone/onboarded.
 - **Theme in SSR**: Middleware reads cookie -> generates CSS vars -> injects into HTML. Default theme generated even without cookie (ensures dark mode works on first visit). No FOUC.
-- **Chrome AI as progressive enhancement**: Chat page only in Chrome with AI. Fallback to guided discovery.
+- **Chrome AI as progressive enhancement**: Chat works only in desktop Chrome 148+ on supported hardware. Fallback to guided discovery. Types come from `@types/dom-chromium-ai`. A model download starts only from a user click (user activation).
 
 ## Navigation Structure
 

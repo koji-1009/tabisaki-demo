@@ -126,7 +126,7 @@
 	line-height: 1.6;
 }
 
-.steps {
+.requirements {
 	font-size: 13px;
 	line-height: 1.8;
 	margin-bottom: 20px;
@@ -134,12 +134,10 @@
 	color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
-.code {
-	font-size: 12px;
-	padding: 2px 6px;
-	border-radius: 4px;
-	background: var(--md-sys-color-surface-container-high, #ece6f0);
-	word-break: break-all;
+.progress {
+	display: block;
+	width: 100%;
+	accent-color: var(--md-sys-color-primary, #6750a4);
 }
 
 .externalLink {
@@ -147,11 +145,22 @@
 	text-decoration: underline;
 }
 
-.errorActions {
+.actions {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	align-items: center;
+}
+
+.startBtn {
+	padding: 12px 24px;
+	border-radius: 24px;
+	border: none;
+	background: var(--md-sys-color-primary, #6750a4);
+	color: var(--md-sys-color-on-primary, #fff);
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
 }
 
 .retryBtn {

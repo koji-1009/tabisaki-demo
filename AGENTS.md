@@ -59,6 +59,7 @@ Japanese prefecture discovery app. Users go through animated onboarding (pick th
 
 - System prompt instructs AI to output `[activities:ocean,food]` tags + 【prefecture】 names
 - Chat logic split: `useAISession` hook (src/hooks/), `chat-helpers.ts` (src/utils/), `BubbleActions` component
+- Prompt API: the system prompt goes in `initialPrompts`, `availability()` and `create()` take the same options, and `create()` needs a click when the model is not downloaded yet
 - `extractActivities()` parses the activity tags, `extractPrefectures()` parses 【prefecture】 names only (not bare names)
 - `renderMarkdown()` strips `[activities:...]` tags before display and escapes HTML before applying formatting
 - Activity chips + "この条件で探す" link navigates to `/discover?activities=...`

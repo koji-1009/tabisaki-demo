@@ -27,6 +27,7 @@
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@biomejs/biome": "2.6.12",
+    "@types/dom-chromium-ai": "^0.0.18",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "cf": "^1.4.0",
