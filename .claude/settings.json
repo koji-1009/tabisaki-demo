@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "crz@crumple-zone-architecture": true
+  },
+  "extraKnownMarketplaces": {
+    "crumple-zone-architecture": {
+      "source": {
+        "source": "github",
+        "repo": "koji-1009/crumple-zone-architecture"
+      }
+    }
+  }
+}

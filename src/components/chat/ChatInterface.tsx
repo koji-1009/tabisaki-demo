@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useAISession } from "../../hooks/useAISession.ts";
+import { route } from "../../shared/lib/route.ts";
 import type { Activity, Prefecture } from "../../types/index.ts";
 import {
 	buildPrefectureContext,
@@ -151,7 +152,7 @@ export default function ChatInterface({ prefectures, activities }: Props) {
 					>
 						再読み込み
 					</button>
-					<a href="/discover" className={styles.fallbackLink}>
+					<a href={route(["discover"])} className={styles.fallbackLink}>
 						ガイド付き検索を試す →
 					</a>
 				</div>
@@ -193,7 +194,7 @@ export default function ChatInterface({ prefectures, activities }: Props) {
 					</a>{" "}
 					をご覧ください。
 				</p>
-				<a href="/discover" className={styles.fallbackLink}>
+				<a href={route(["discover"])} className={styles.fallbackLink}>
 					ガイド付き検索を試す →
 				</a>
 			</FallbackCard>

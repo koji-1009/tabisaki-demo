@@ -1,7 +1,8 @@
 ---
+import { route } from "../shared/lib/route.ts";
+
 // Middleware handles redirect:
 // - No user_prefs cookie → /onboarding
-// - Has user_prefs cookie → /search
-// This page is a fallback that should rarely be reached.
-return Astro.redirect("/onboarding");
+// - Has user_prefs cookie → this page, which leads to /onboarding, then /search
+return Astro.redirect(route(["onboarding"]));
 ---

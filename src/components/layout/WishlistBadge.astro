@@ -1,0 +1,21 @@
+---
+import styles from "./WishlistBadge.module.css";
+---
+
+<span id="wishlist-badge" class={styles.badge} hidden></span>
+
+<script>
+  import { bind } from "starbind:components/layout/WishlistBadge";
+  import { getWishlist, subscribeWishlist } from "../../services/wishlist.ts";
+
+  const { wishlistBadge } = bind(document);
+
+  function update() {
+    const count = getWishlist().items.length;
+    wishlistBadge.textContent = String(count);
+    wishlistBadge.hidden = count === 0;
+  }
+
+  update();
+  subscribeWishlist(update);
+</script>

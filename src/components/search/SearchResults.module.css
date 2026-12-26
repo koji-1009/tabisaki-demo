@@ -1,0 +1,11 @@
+.count {
+	font-size: 13px;
+	color: var(--md-sys-color-on-surface-variant, #49454f);
+	margin-bottom: 12px;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 16px;
+}

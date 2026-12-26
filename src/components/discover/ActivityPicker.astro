@@ -1,0 +1,22 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import type { Activity } from "../../types/index.ts";
+import styles from "./ActivityPicker.module.css";
+
+interface Props {
+	activities: Activity[];
+}
+
+const { activities } = Astro.props;
+---
+
+<h2 class={styles.title}>何がしたい？</h2>
+<p class={styles.subtitle}>興味のあるものを選んでね</p>
+<div class={styles.grid}>
+  {activities.map((a) => (
+    <a href={route(["discover"], { search: { activities: a.id } })} class={styles.card}>
+      <span class={styles.icon}>{a.icon}</span>
+      <span class={styles.label}>{a.label}</span>
+    </a>
+  ))}
+</div>

@@ -4,29 +4,37 @@ Japanese prefecture discovery app built with Astro (SSR) + React (Islands).
 
 ## Tech Stack
 
-- **Framework**: Astro 6 (SSR mode, `output: 'server'`)
+- **Runtime / package manager**: Node.js 26 (`.node-version`), pnpm 12 (`packageManager`)
+- **Framework**: Astro 7 (SSR mode, `output: 'server'`)
 - **Interactive UI**: React 19 (islands only)
 - **Theming**: `@material/material-color-utilities` (MD3 dynamic theming)
 - **Browser LLM**: Chrome built-in AI (Prompt API) — progressive enhancement
 - **Data**: Local JSON
 - **Storage**: Cookies + localStorage
-- **Language**: TypeScript (strict, minimal config)
+- **Element references**: `starbind` — component `<script>`s get typed elements from `starbind:<path>` instead of `querySelector`
+- **Language**: TypeScript 7 (strict, minimal config; `.astro` files via `@astrojs/ts-content-mapper`)
 - **Linting/Formatting**: Biome 2.x (no ESLint, no Prettier)
 - **Testing**: Vitest
 
 ## Commands
 
-- `npm run dev` — Start dev server
-- `npm run build` — Production build
-- `npm run preview` — Preview production build
-- `npm run check` — Biome check
-- `npm run format` — Format with Biome
-- `npm test` — Run tests once
-- `npm run test:watch` — Watch mode tests
+- `pnpm dev` — Start dev server (`cf dev`)
+- `pnpm build` — Production build (`cf build`, output in `.cloudflare/output`)
+- `pnpm preview` — Preview production build on workerd
+- `pnpm run deploy` — Build and deploy to Workers (`pnpm deploy` without `run` is a pnpm built-in)
+- `pnpm check` — Biome check
+- `pnpm typecheck` — Type check, including `.astro`
+- `pnpm format` — Format with Biome
+- `pnpm test` — Run tests once
+- `pnpm test:watch` — Watch mode tests
 
 ## Architecture Principles
 
+- **CRZ / Sieve**: Implementation and styling follow the `crz` plugin (`/crz:crz`, `/crz:sieve`), enabled in `.claude/settings.json`.
 - **Astro islands**: Only interactive parts ship JS. SSR for everything else.
+- **MPA navigation**: Plain page loads. No `<ClientRouter />`.
+- **Site-root targets**: Built with `route()` (`src/shared/lib/route.ts`), never written as literal paths. `trailingSlash: "never"`.
+- **Cache policy**: Middleware sets `Cache-Control: private, no-store` on every on-demand response.
 - **Service layer**: `src/services/` abstracts data access.
 - **Cookie-first session**: `user_prefs` cookie stores color/tone/onboarded.
 - **Theme in SSR**: Middleware reads cookie -> generates CSS vars -> injects into HTML. Default theme generated even without cookie (ensures dark mode works on first visit). No FOUC.
@@ -74,15 +82,17 @@ Tone picker maps to proper MD3 DynamicScheme variants (no hacks):
 - IME support: Always check `isComposing` on Enter key handlers
 - `ACTIVITY_IDS` / `REGION_IDS` constants in `src/types/index.ts` — single source of truth, types derived via `typeof`
 - API validation (Zod) schemas derive from these shared constants — never duplicate enum values
-- ErrorBoundary wraps major page islands (search, discover, chat) via `*Page.tsx` wrappers
+- ErrorBoundary wraps every island: page islands (onboarding, chat, wishlist, settings) via `*Page.tsx` wrappers, `WishlistButton` in its own file
+- Styles are CSS Modules, one per component; no `<style>` in `.astro` files. Global reset in `src/styles/global.css`
+- Wishlist readers subscribe to localStorage (`useWishlist` in islands, `subscribeWishlist` in scripts) — never copy it into `useState`
 
 ## Deployment
 
 - **Target**: Cloudflare Workers (SSR)
-- **Adapter**: `@astrojs/cloudflare` (v13+, Workers mode)
-- **Config**: `wrangler.jsonc` (entrypoint, compatibility flags)
-- **CI**: GitHub Actions (lint, test, build check)
-- **Deploy**: Cloudflare auto-deploy on push to main
+- **Adapter**: `@astrojs/cloudflare` (v15+)
+- **CLI / config**: `cf` with `cloudflare.config.ts` (no Wrangler). Sessions and image transforms are off, so no KV or Images binding is provisioned
+- **CI**: GitHub Actions (lint, type check, test, build, deploy dry run)
+- **Deploy**: Workers Builds on push to main — build `pnpm build`, deploy `pnpm cf deploy --prebuilt`, preview `pnpm cf previews deploy`
 
 ## Known Issues
 
@@ -95,11 +105,13 @@ src/
   middleware.ts          — Cookie check, redirect, theme injection
   layouts/Layout.astro   — Base layout with header nav + MD3 CSS vars
   pages/                 — Astro pages + API routes
-  components/            — React islands (onboarding, chat, wishlist, settings) + SSR-only components (PrefectureCard)
+  components/            — React islands (onboarding, chat, wishlist, settings) + SSR-only components (layout, search, discover)
+  shared/lib/route.ts    — Site-root target builder
+  styles/                — Global reset + shared page styles
   services/              — Data access layer
   data/                  — Static JSON (prefectures, activities)
   types/index.ts         — Shared TypeScript types + ACTIVITY_IDS
   utils/                 — Cookie helpers, Chrome AI wrapper, theme application
-  hooks/                 — Custom React hooks (useAISession)
+  hooks/                 — Custom React hooks (useAISession, useWishlist)
 tests/                   — Vitest tests (mirrors src structure)
 ```

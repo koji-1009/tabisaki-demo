@@ -1,6 +1,6 @@
 import { actions } from "astro:actions";
-import { navigate } from "astro:transitions/client";
 import { useState } from "react";
+import { route } from "../../shared/lib/route.ts";
 import type { ToneKey } from "../../types/index.ts";
 import { applyTheme } from "../../utils/apply-theme.ts";
 import ColorPicker from "../onboarding/ColorPicker";
@@ -36,7 +36,7 @@ export default function SettingsPanel({ initialColor, initialTone }: Props) {
 				onboarded: true,
 			});
 			if (error) throw error;
-			navigate("/settings", { history: "replace" });
+			window.location.reload();
 		} catch {
 			setSaving(false);
 			alert("保存に失敗しました。もう一度お試しください。");
@@ -49,7 +49,7 @@ export default function SettingsPanel({ initialColor, initialTone }: Props) {
 			const { error } = await actions.preferences.delete();
 			if (error) throw error;
 			localStorage.clear();
-			window.location.href = "/onboarding";
+			window.location.assign(route(["onboarding"]));
 		} catch {
 			alert("リセットに失敗しました。");
 		}

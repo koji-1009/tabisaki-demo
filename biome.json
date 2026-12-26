@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.4.10/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"assist": {
 		"actions": {
 			"source": { "organizeImports": "on" }
@@ -7,10 +7,10 @@
 	},
 	"linter": {
 		"enabled": true,
-		"rules": { "recommended": true }
+		"rules": { "preset": "recommended" }
 	},
 	"files": {
-		"includes": ["src/**", "tests/**", "vitest.config.ts"]
+		"includes": ["src/**", "tests/**", "*.config.ts", "*.config.mjs"]
 	},
 	"overrides": [
 		{

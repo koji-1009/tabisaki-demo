@@ -11,7 +11,8 @@ Japanese prefecture discovery app. Users go through animated onboarding (pick th
 3. **MD3 theming** — `@material/material-color-utilities` generates design tokens. Applied as CSS custom properties.
 4. **Cookie `user_prefs`** — Stores `{ color, tone, onboarded }`. Middleware uses this for routing and theme injection. Default theme generated even without cookie.
 5. **Shared constants** — `ACTIVITY_IDS` / `REGION_IDS` in `src/types/index.ts` is the single source of truth. Types derived via `typeof`. Don't duplicate.
-6. **ErrorBoundary** — Page islands wrapped via `*Page.tsx` (ChatPage, WishlistPage).
+6. **ErrorBoundary** — Every island is wrapped: page islands via `*Page.tsx` (OnboardingPage, ChatPage, WishlistPage, SettingsPage), `WishlistButton` in its own file.
+7. **MPA navigation** — No `<ClientRouter />`. Site-root targets are built with `route()` (`src/shared/lib/route.ts`), never as literal paths.
 
 ## Code Style
 
@@ -34,14 +35,16 @@ Japanese prefecture discovery app. Users go through animated onboarding (pick th
 
 ## Navigation
 
-- All navigation is in the header (`Layout.astro`): logo + さがす, 発見, 行きたい, 設定
-- No footer nav — header links are pure HTML `<a>` tags (zero JS)
+- All navigation is in the header (`components/layout/SiteHeader.astro`): logo + さがす, 発見, 行きたい, 設定
+- No footer nav — header links are pure HTML `<a>` tags. Only the wishlist count (`WishlistBadge.astro`) has a script
 - Header is hidden during onboarding (`hideNav` prop)
 
 ## When Working on Components
 
 - Prefer Astro components (.astro) for data display; use React islands only when local state is required
 - Search and discover pages are fully server-rendered (no islands)
+- Styles are CSS Modules, one per component; no `<style>` in `.astro` files
+- A component `<script>` gets its elements from `starbind` (`import { bind } from "starbind:components/..."`), not `querySelector`
 - CSS transitions + `@starting-style` for animations (no JS animation library)
 - Use CSS custom properties (`--md-sys-color-*`) for theming, not hardcoded colors
 - Mobile-first (375px+ viewport)

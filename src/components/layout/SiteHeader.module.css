@@ -35,19 +35,3 @@
 .wishlistLink {
 	position: relative;
 }
-
-.badge {
-	position: absolute;
-	top: -6px;
-	right: -14px;
-	min-width: 16px;
-	height: 16px;
-	border-radius: 8px;
-	background: var(--md-sys-color-tertiary, #7d5260);
-	color: var(--md-sys-color-on-tertiary, #fff);
-	font-size: 10px;
-	font-weight: 700;
-	line-height: 16px;
-	text-align: center;
-	padding: 0 3px;
-}

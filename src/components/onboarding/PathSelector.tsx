@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { route } from "../../shared/lib/route.ts";
 import styles from "./PathSelector.module.css";
 
 interface Props {
@@ -18,7 +19,7 @@ export default function PathSelector({ onSelect, disabled }: Props) {
 						<button
 							type="button"
 							className={styles.btn}
-							onClick={() => onSelect("/search")}
+							onClick={() => onSelect(route(["search"]))}
 							disabled={disabled}
 						>
 							うん！決まってる
@@ -40,7 +41,7 @@ export default function PathSelector({ onSelect, disabled }: Props) {
 						<button
 							type="button"
 							className={styles.btn}
-							onClick={() => onSelect("/discover")}
+							onClick={() => onSelect(route(["discover"]))}
 							disabled={disabled}
 						>
 							うん！ある程度は
@@ -48,7 +49,7 @@ export default function PathSelector({ onSelect, disabled }: Props) {
 						<button
 							type="button"
 							className={styles.btnOutline}
-							onClick={() => onSelect("/chat")}
+							onClick={() => onSelect(route(["chat"]))}
 							disabled={disabled}
 						>
 							全然わからない

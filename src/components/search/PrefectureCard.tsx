@@ -1,3 +1,4 @@
+import { route } from "../../shared/lib/route.ts";
 import type { Prefecture } from "../../types/index.ts";
 import styles from "./PrefectureCard.module.css";
 
@@ -7,7 +8,7 @@ interface Props {
 
 export default function PrefectureCard({ prefecture }: Props) {
 	return (
-		<a href={`/prefecture/${prefecture.id}`} className={styles.card}>
+		<a href={route(["prefecture", prefecture.id])} className={styles.card}>
 			<div aria-hidden="true" className={styles.image}>
 				<span className={styles.imageName}>{prefecture.name}</span>
 			</div>

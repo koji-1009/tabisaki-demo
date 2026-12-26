@@ -1,0 +1,34 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import type { ActivityId, Prefecture } from "../../types/index.ts";
+import PrefectureCard from "../search/PrefectureCard";
+import styles from "./MatchResults.module.css";
+
+interface Props {
+	prefectures: Prefecture[];
+	selected: ActivityId[];
+}
+
+const { prefectures, selected } = Astro.props;
+
+const results = prefectures
+	.map((p) => ({
+		prefecture: p,
+		score: selected.filter((a) => p.activities.includes(a)).length,
+	}))
+	.filter((r) => r.score > 0)
+	.sort((a, b) => b.score - a.score);
+---
+
+<div class={styles.header}>
+  <a href={route(["discover"])} class={styles.back}>← 条件を変える</a>
+  <h2 class={styles.title}>おすすめ {results.length}件</h2>
+</div>
+<div class={styles.grid}>
+  {results.map(({ prefecture, score }) => (
+    <div>
+      <PrefectureCard prefecture={prefecture} />
+      <p class={styles.score}>マッチ度: {score}/{selected.length}</p>
+    </div>
+  ))}
+</div>

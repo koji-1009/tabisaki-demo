@@ -35,7 +35,7 @@ export default function OnboardingWizard() {
 				onboarded: true,
 			});
 			if (error) throw error;
-			window.location.href = path;
+			window.location.assign(path);
 		} catch {
 			setSaving(false);
 			setError("保存に失敗しました。もう一度お試しください。");

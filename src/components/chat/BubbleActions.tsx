@@ -1,3 +1,4 @@
+import { route } from "../../shared/lib/route.ts";
 import type { Activity, ActivityId, Prefecture } from "../../types/index.ts";
 import {
 	extractActivities,
@@ -48,7 +49,9 @@ export default function BubbleActions({
 						})}
 					</div>
 					<a
-						href={`/discover?activities=${acts.join(",")}`}
+						href={route(["discover"], {
+							search: { activities: acts.join(",") },
+						})}
 						className={styles.discoverLink}
 					>
 						この条件で探す →
