@@ -1,0 +1,62 @@
+---
+import ColorPicker from "./ColorPicker.astro";
+import styles from "./OnboardingWizard.module.css";
+import PathSelector from "./PathSelector.astro";
+import TonePicker from "./TonePicker.astro";
+
+// Every button submits. name="step" shows the panel its value names;
+// name="destination" saves the theme and goes to its value.
+---
+
+<form id="onboarding-form" data-step="color" class={styles.form} autocomplete="off">
+  <div data-panel="color" class={styles.stepPanel}>
+    <ColorPicker selected="#6750A4" />
+    <div class={styles.footer}>
+      <button type="submit" name="step" value="tone" class={styles.next}>つぎへ</button>
+    </div>
+  </div>
+  <div data-panel="tone" class={styles.stepPanel}>
+    <TonePicker selected="vibrant" />
+    <div class={styles.footer}>
+      <button type="submit" name="step" value="color" class={styles.back}>もどる</button>
+      <button type="submit" name="step" value="path" class={styles.next}>つぎへ</button>
+    </div>
+  </div>
+  <PathSelector />
+  <p role="alert" class={styles.error}>保存に失敗しました。もう一度お試しください。</p>
+</form>
+
+<script>
+  import { actions } from "astro:actions";
+  import { bind } from "starbind:components/onboarding/OnboardingWizard";
+  import { applyTheme, readTheme } from "../../utils/apply-theme.ts";
+
+  const { onboardingForm: form } = bind(document);
+
+  form.addEventListener("change", () => {
+    const theme = readTheme(form);
+    if (theme) applyTheme(theme.color, theme.tone);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(event.submitter instanceof HTMLButtonElement)) return;
+    const { name, value } = event.submitter;
+    if (name === "step") {
+      form.dataset.step = value;
+      return;
+    }
+
+    const theme = readTheme(form);
+    if (!theme) return;
+    form.inert = true;
+    try {
+      const { error } = await actions.preferences.save({ ...theme, onboarded: true });
+      if (error) throw error;
+      window.location.assign(value);
+    } catch {
+      form.inert = false;
+      form.toggleAttribute("data-failed", true);
+    }
+  });
+</script>

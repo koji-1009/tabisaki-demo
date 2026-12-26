@@ -1,12 +1,12 @@
 # tabisaki-demo
 
-Japanese prefecture discovery app built with Astro (SSR) + React (Islands).
+Japanese prefecture discovery app built with Astro (SSR) + React (chat island).
 
 ## Tech Stack
 
 - **Runtime / package manager**: Node.js 26 (`.node-version`), pnpm 12 (`packageManager`)
 - **Framework**: Astro 7 (SSR mode, `output: 'server'`)
-- **Interactive UI**: React 19 (islands only)
+- **Interactive UI**: `.astro` + `<script>`; React 19 for the chat island only
 - **Theming**: `@material/material-color-utilities` (MD3 dynamic theming)
 - **Browser LLM**: Chrome built-in AI (Prompt API) — progressive enhancement
 - **Data**: Local JSON
@@ -31,7 +31,7 @@ Japanese prefecture discovery app built with Astro (SSR) + React (Islands).
 ## Architecture Principles
 
 - **CRZ / Sieve**: Implementation and styling follow the `crz` plugin (`/crz:crz`, `/crz:sieve`), enabled in `.claude/settings.json`.
-- **Astro islands**: Only interactive parts ship JS. SSR for everything else.
+- **Astro islands**: Chat is the only island. Onboarding, settings, and wishlist keep their state in native form controls and localStorage, wired by component `<script>`s. SSR for everything else.
 - **MPA navigation**: Plain page loads. No `<ClientRouter />`.
 - **Site-root targets**: Built with `route()` (`src/shared/lib/route.ts`), never written as literal paths. `trailingSlash: "never"`.
 - **Cache policy**: Middleware sets `Cache-Control: private, no-store` on every on-demand response.
@@ -82,9 +82,9 @@ Tone picker maps to proper MD3 DynamicScheme variants (no hacks):
 - IME support: Always check `isComposing` on Enter key handlers
 - `ACTIVITY_IDS` / `REGION_IDS` constants in `src/types/index.ts` — single source of truth, types derived via `typeof`
 - API validation (Zod) schemas derive from these shared constants — never duplicate enum values
-- ErrorBoundary wraps every island: page islands (onboarding, chat, wishlist, settings) via `*Page.tsx` wrappers, `WishlistButton` in its own file
+- ErrorBoundary wraps the chat island (`ChatPage.tsx`)
 - Styles are CSS Modules, one per component; no `<style>` in `.astro` files. Global reset in `src/styles/global.css`
-- Wishlist readers subscribe to localStorage (`useWishlist` in islands, `subscribeWishlist` in scripts) — never copy it into `useState`
+- Wishlist readers subscribe to localStorage with `subscribeWishlist` and re-read it on every change — never keep a copy
 
 ## Deployment
 
@@ -105,13 +105,13 @@ src/
   middleware.ts          — Cookie check, redirect, theme injection
   layouts/Layout.astro   — Base layout with header nav + MD3 CSS vars
   pages/                 — Astro pages + API routes
-  components/            — React islands (onboarding, chat, wishlist, settings) + SSR-only components (layout, search, discover)
+  components/            — `.astro` components + the React chat island (chat, shared/ErrorBoundary)
   shared/lib/route.ts    — Site-root target builder
   styles/                — Global reset + shared page styles
   services/              — Data access layer
   data/                  — Static JSON (prefectures, activities)
   types/index.ts         — Shared TypeScript types + ACTIVITY_IDS
   utils/                 — Cookie helpers, Chrome AI wrapper, theme application
-  hooks/                 — Custom React hooks (useAISession, useWishlist)
+  hooks/                 — Custom React hooks (useAISession)
 tests/                   — Vitest tests (mirrors src structure)
 ```

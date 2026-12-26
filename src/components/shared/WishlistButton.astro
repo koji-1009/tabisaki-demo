@@ -1,0 +1,41 @@
+---
+import styles from "./WishlistButton.module.css";
+
+interface Props {
+	prefectureId: string;
+}
+
+const { prefectureId } = Astro.props;
+---
+
+<button type="button" id="wishlist-button" value={prefectureId} class={styles.button}>行きたい！</button>
+
+<script>
+  import { bind } from "starbind:components/shared/WishlistButton";
+  import {
+    addToWishlist,
+    getWishlist,
+    removeFromWishlist,
+    subscribeWishlist,
+  } from "../../services/wishlist.ts";
+
+  const { wishlistButton } = bind(document);
+
+  function isListed() {
+    return getWishlist().items.includes(wishlistButton.value);
+  }
+
+  function update() {
+    const listed = isListed();
+    wishlistButton.toggleAttribute("data-listed", listed);
+    wishlistButton.textContent = listed ? "行きたいリストから外す" : "行きたい！";
+  }
+
+  wishlistButton.addEventListener("click", () => {
+    if (isListed()) removeFromWishlist(wishlistButton.value);
+    else addToWishlist(wishlistButton.value);
+  });
+
+  update();
+  subscribeWishlist(update);
+</script>

@@ -1,5 +1,5 @@
 ---
-import WishlistButton from "../../components/shared/WishlistButton";
+import WishlistButton from "../../components/shared/WishlistButton.astro";
 import Layout from "../../layouts/Layout.astro";
 import { getPrefectureById } from "../../services/prefectures.ts";
 import { route } from "../../shared/lib/route.ts";
@@ -41,7 +41,7 @@ if (!prefecture) {
       </div>
 
       <div class={styles.wishlistArea}>
-        <WishlistButton client:idle prefectureId={prefecture.id} />
+        <WishlistButton prefectureId={prefecture.id} />
       </div>
 
       <div class={styles.backLink}>

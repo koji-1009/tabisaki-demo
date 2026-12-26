@@ -1,8 +1,24 @@
+.form [data-panel] {
+	display: none;
+}
+
+.form[data-step="color"] [data-panel="color"],
+.form[data-step="tone"] [data-panel="tone"],
+.form[data-step="path"] [data-panel="path"],
+.form[data-step="activity"] [data-panel="activity"] {
+	display: block;
+}
+
 .error {
+	display: none;
 	text-align: center;
 	font-size: 14px;
 	color: var(--md-sys-color-error, #b3261e);
 	margin-top: 16px;
+}
+
+.form[data-failed] .error {
+	display: block;
 }
 
 .stepPanel {

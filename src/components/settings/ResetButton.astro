@@ -1,0 +1,25 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import styles from "./ResetButton.module.css";
+---
+
+<button type="button" id="settings-reset" value={route(["onboarding"])} class={styles.button}>すべてリセット</button>
+
+<script>
+  import { actions } from "astro:actions";
+  import { bind } from "starbind:components/settings/ResetButton";
+
+  const { settingsReset } = bind(document);
+
+  settingsReset.addEventListener("click", async () => {
+    if (!confirm("すべての設定をリセットしますか？")) return;
+    try {
+      const { error } = await actions.preferences.delete();
+      if (error) throw error;
+      localStorage.clear();
+      window.location.assign(settingsReset.value);
+    } catch {
+      alert("リセットに失敗しました。");
+    }
+  });
+</script>

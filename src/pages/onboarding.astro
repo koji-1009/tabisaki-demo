@@ -1,5 +1,5 @@
 ---
-import OnboardingPage from "../components/onboarding/OnboardingPage";
+import OnboardingWizard from "../components/onboarding/OnboardingWizard.astro";
 import Layout from "../layouts/Layout.astro";
 import pageStyles from "../styles/page.module.css";
 ---
@@ -7,7 +7,7 @@ import pageStyles from "../styles/page.module.css";
 <Layout title="はじめに" hideNav>
   <main class={pageStyles.onboardingMain}>
     <div class={pageStyles.onboardingContainer}>
-      <OnboardingPage client:load />
+      <OnboardingWizard />
     </div>
   </main>
 </Layout>
