@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { route } from "../shared/lib/route.ts";
 import styles from "./500.module.css";
 ---
 
@@ -9,7 +10,7 @@ import styles from "./500.module.css";
     <p class={styles.description}>
       申し訳ありません。ページの表示中にエラーが発生しました。
     </p>
-    <a href="/search" class={styles.link}>
+    <a href={route(["search"])} class={styles.link}>
       トップに戻る
     </a>
   </main>

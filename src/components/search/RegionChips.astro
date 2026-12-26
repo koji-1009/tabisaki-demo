@@ -1,0 +1,36 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import type { Region } from "../../types/index.ts";
+import styles from "./RegionChips.module.css";
+
+interface Props {
+	query: string;
+	region?: Region;
+}
+
+const { query, region } = Astro.props;
+
+const regions: { key?: Region; label: string }[] = [
+	{ label: "すべて" },
+	{ key: "hokkaido", label: "北海道" },
+	{ key: "tohoku", label: "東北" },
+	{ key: "kanto", label: "関東" },
+	{ key: "chubu", label: "中部" },
+	{ key: "kinki", label: "近畿" },
+	{ key: "chugoku", label: "中国" },
+	{ key: "shikoku", label: "四国" },
+	{ key: "kyushu", label: "九州・沖縄" },
+];
+
+function chipHref(key?: Region): string {
+	return route(["search"], {
+		search: { ...(query && { q: query }), ...(key && { region: key }) },
+	});
+}
+---
+
+<div class={styles.chips}>
+  {regions.map(({ key, label }) => (
+    <a href={chipHref(key)} class:list={[styles.chip, region === key && styles.selected]}>{label}</a>
+  ))}
+</div>

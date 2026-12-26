@@ -2,28 +2,35 @@
   "name": "tabisaki-demo",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && node scripts/fix-pages-config.mjs",
-    "preview": "wrangler dev",
-    "check": "npx @biomejs/biome check .",
-    "format": "npx @biomejs/biome check --write .",
+    "dev": "cf dev",
+    "build": "cf build",
+    "preview": "astro preview",
+    "deploy": "cf deploy",
+    "check": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^13.1.6",
-    "@astrojs/react": "^5.0.2",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.11",
     "@material/material-color-utilities": "^0.4.0",
-    "astro": "^6.1.2",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "starbind": "^0.4.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.10",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "typescript": "^6.0.2",
-    "vitest": "^4.1.2"
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@biomejs/biome": "2.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

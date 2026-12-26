@@ -1,0 +1,27 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import styles from "./SiteHeader.module.css";
+import WishlistBadge from "./WishlistBadge.astro";
+
+const currentPath = Astro.url.pathname;
+
+const links = [
+	{ href: route(["search"]), label: "さがす" },
+	{ href: route(["discover"]), label: "発見" },
+	{ href: route(["wishlist"]), label: "行きたい", badge: true },
+	{ href: route(["settings"]), label: "設定" },
+];
+---
+
+<header class={styles.header}>
+  <a href={route(["search"])} class={styles.logo}>たびさき</a>
+  <nav aria-label="メインナビゲーション" class={styles.nav}>
+    {links.map(({ href, label, badge }) => (
+      <a
+        href={href}
+        aria-current={currentPath === href ? "page" : undefined}
+        class:list={[currentPath === href ? styles.navLinkActive : styles.navLink, badge && styles.wishlistLink]}
+      >{label}{badge && <WishlistBadge />}</a>
+    ))}
+  </nav>
+</header>

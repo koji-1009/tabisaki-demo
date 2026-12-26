@@ -1,0 +1,16 @@
+---
+import type { Prefecture } from "../../types/index.ts";
+import PrefectureCard from "./PrefectureCard";
+import styles from "./SearchResults.module.css";
+
+interface Props {
+	prefectures: Prefecture[];
+}
+
+const { prefectures } = Astro.props;
+---
+
+<p class={styles.count}>{prefectures.length}件</p>
+<div class={styles.grid}>
+  {prefectures.map((p) => <PrefectureCard prefecture={p} />)}
+</div>

@@ -2,13 +2,14 @@
 import WishlistButton from "../../components/shared/WishlistButton";
 import Layout from "../../layouts/Layout.astro";
 import { getPrefectureById } from "../../services/prefectures.ts";
+import { route } from "../../shared/lib/route.ts";
 import styles from "./PrefectureDetail.module.css";
 
 const { id } = Astro.params;
 const prefecture = getPrefectureById(id ?? "");
 
 if (!prefecture) {
-	return Astro.redirect("/search");
+	return Astro.redirect(route(["search"]));
 }
 ---
 
@@ -44,7 +45,7 @@ if (!prefecture) {
       </div>
 
       <div class={styles.backLink}>
-        <a href="/search" class={styles.backLinkText}>
+        <a href={route(["search"])} class={styles.backLinkText}>
           ← 一覧にもどる
         </a>
       </div>

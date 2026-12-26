@@ -7,7 +7,7 @@ export const server = {
 	preferences: {
 		save: defineAction({
 			input: z.object({
-				color: z.string(),
+				color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 				tone: z.enum(TONE_KEYS),
 				onboarded: z.boolean(),
 			}),

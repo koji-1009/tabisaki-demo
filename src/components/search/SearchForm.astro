@@ -1,0 +1,25 @@
+---
+import { route } from "../../shared/lib/route.ts";
+import type { Region } from "../../types/index.ts";
+import styles from "./SearchForm.module.css";
+
+interface Props {
+	query: string;
+	region?: Region;
+}
+
+const { query, region } = Astro.props;
+---
+
+<form method="GET" action={route(["search"])}>
+  <label for="pref-search" class={styles.label}>都道府県を検索</label>
+  {region && <input type="hidden" name="region" value={region} />}
+  <input
+    id="pref-search"
+    name="q"
+    type="text"
+    placeholder="都道府県を検索..."
+    value={query}
+    class={styles.input}
+  />
+</form>

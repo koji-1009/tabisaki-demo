@@ -1,0 +1,5 @@
+allowBuilds:
+  # postinstall only verifies the platform binary, which is an optional dependency
+  workerd: false
+minimumReleaseAgeExclude:
+  - starbind@0.4.1
