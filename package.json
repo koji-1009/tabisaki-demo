@@ -16,13 +16,13 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/react": "^7.1.11",
     "@material/material-color-utilities": "^0.4.0",
-    "astro": "^7.5.3",
+    "astro": "^7.5.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "starbind": "^0.4.1"
+    "starbind": "^0.5.1"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
