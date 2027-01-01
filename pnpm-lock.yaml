@@ -186,17 +186,17 @@ importers:
   .:
     dependencies:
       '@astrojs/cloudflare':
-        specifier: ^15.0.0
-        version: 15.0.0(@types/node@26.6.12)(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261217.1)(yaml@2.9.1)
+        specifier: ^15.0.1
+        version: 15.0.1(@types/node@26.6.12)(astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261217.1)(yaml@2.9.1)
       '@astrojs/react':
         specifier: ^7.1.11
-        version: 7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
+        version: 7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
       '@material/material-color-utilities':
         specifier: ^0.4.0
         version: 0.4.0
       astro:
-        specifier: ^7.5.3
-        version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
+        specifier: ^7.5.5
+        version: 7.5.5(@types/node@26.6.12)(yaml@2.9.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -204,8 +204,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       starbind:
-        specifier: ^0.4.1
-        version: 0.4.1(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1))
+        specifier: ^0.5.1
+        version: 0.5.1(astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1))
     devDependencies:
       '@astrojs/ts-content-mapper':
         specifier: ^0.2.1
@@ -238,8 +238,8 @@ packages:
     resolution: {integrity: sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@astrojs/cloudflare@15.0.0':
-    resolution: {integrity: sha512-wD6J3UlCgRHuik/v5fXTm2W57CW+4ZvFNoLDuND7T4LuFn4cNXIcgVVgSRSTQBLLf9ttapmvIYmHigP1KzflQg==}
+  '@astrojs/cloudflare@15.0.1':
+    resolution: {integrity: sha512-epQv1jj9YeVsTgz2QT85nIRp3KhROD9yvKUk9dp0Nt9S56K+6LEO0eRB3hH/SdhS/crZ7IrSDQUUiScCChc0Cw==}
     peerDependencies:
       astro: ^7.5.0
 
@@ -349,6 +349,9 @@ packages:
   '@astrojs/runtime@0.1.5':
     resolution: {integrity: sha512-2smueWkFk4XpGB7z9a5k5BIExf4U+1bB8fivFC2tHApTsgUeVMFNS4V90AdJJjhTdYMPPApyEnMMT786hejfrg==}
 
+  '@astrojs/runtime@0.1.7':
+    resolution: {integrity: sha512-soDcf4W4YUNhbH1v5KnDvIacVBVWOI1hfnsKxUhdVlD6Nq+JepvVJg4AYp4Yfj9Re49UtWQcIl3lTEPzWfJa2Q==}
+
   '@astrojs/telemetry@3.4.2':
     resolution: {integrity: sha512-2JOMRUxJrBSfiVDfeKLv1wBmvSIx1Y6u2YEO8awZ9qSq3u/rNAiUyFdOYi8dHv91kHrmYEQX7pRDw0J4xyj3UA==}
     engines: {node: '>=22.23.4'}
@@ -356,11 +359,11 @@ packages:
   '@astrojs/ts-content-mapper@0.2.1':
     resolution: {integrity: sha512-RivmaL3S0R1I39rmCOiFJW/K511XXlDJMXyOrMeL/DPJpictXsT+F7qmRqSCYPghAj5sel65uqqR2vmmrkGrzQ==}
 
-  '@astrojs/underscore-redirects@1.0.5':
-    resolution: {integrity: sha512-2aQPCe2BtcVUJJZ6teLFib89Xkt+vTnqDvmOxGKCaJYpuYbnx6ES7AC/82bTf0rpIvy0bUtw4VgKLjv00e8/2Q==}
+  '@astrojs/underscore-redirects@1.0.6':
+    resolution: {integrity: sha512-irHa7og7dK27u/82ACMln0m4Npms+vKcCmKwQvyiCeXAfe/9D3BgZmrmQf5R2TBbuj4wdY+YQGVcSh6i1wAC6Q==}
 
-  '@astrojs/vite-plugin-astro@0.1.8':
-    resolution: {integrity: sha512-0Vv7mdFsYnW8ubPxa+5Qbp/QBrG1q1T10ZoVyT/O2RM+3ZgQLvMKljWyx3EMrO6yQTY3smIMVjnkN0ff10PB0w==}
+  '@astrojs/vite-plugin-astro@0.1.9':
+    resolution: {integrity: sha512-X3OPR5eJ4wrJYO7DmCMGBBd8BwpDJdgle25q+meh0dRl7R+UDvmasF3AWLNDZVHggFYfscOTyEm14nSF+cGzgg==}
     peerDependencies:
       vite: ^8.3.3
 
@@ -1435,8 +1438,8 @@ packages:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
 
-  astro@7.5.3:
-    resolution: {integrity: sha512-R1V4+xE3ktJz8q1Tq8237oboYMC28Fh38t0pUx/A7NycT7e+GiAqh77aKHD2NzmG89UqgXYXbAz/cN0JSsraaA==}
+  astro@7.5.5:
+    resolution: {integrity: sha512-vPxGQhnruSR17WgLkh49xVuyiJsj6FIhF/QYocqws2H4yK1I5td9LVAUOeVPORxXkw7s4qtsnzr9n7IXk6vgsw==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -1995,11 +1998,11 @@ packages:
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
 
-  starbind@0.4.1:
-    resolution: {integrity: sha512-4+P2ewHODkO9eOo5Hay6OhVWxp3kWCir+m4qUw0/hK4astqslm1p5EFhrjcd7+FkpOkJyDdZ6VbF4L/ISR/kQg==}
+  starbind@0.5.1:
+    resolution: {integrity: sha512-Ap8+bDWaXMO/snE+qCRBTdYFLi1JzS0tXALkSYhlAbIxomXPWio5BFPssxpusUdpdTALau0/00vUWNoQz+S/PA==}
     engines: {node: '>=24'}
     peerDependencies:
-      astro: ^7.3.6
+      astro: ^7.5.0
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -2321,12 +2324,12 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.3
       '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
 
-  '@astrojs/cloudflare@15.0.0(@types/node@26.6.12)(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261217.1)(yaml@2.9.1)':
+  '@astrojs/cloudflare@15.0.1(@types/node@26.6.12)(astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261217.1)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.1
-      '@astrojs/underscore-redirects': 1.0.5
+      '@astrojs/underscore-redirects': 1.0.6
       '@cloudflare/vite-plugin': 2.2.3(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261217.1)
-      astro: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
+      astro: 7.5.5(@types/node@26.6.12)(yaml@2.9.1)
       piccolore: 0.1.3
       prismjs: 1.30.0
       vite: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
@@ -2441,14 +2444,14 @@ snapshots:
       - oxc-transform-react
       - vite
 
-  '@astrojs/react@7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))':
+  '@astrojs/react@7.1.11(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))':
     dependencies:
       '@astrojs/internal-helpers': 0.14.1
       '@astrojs/react-renderer': 0.1.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
       '@types/react': 19.3.4
       '@types/react-dom': 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react': 6.4.0(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
-      astro: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
+      astro: 7.5.5(@types/node@26.6.12)(yaml@2.9.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
@@ -2457,6 +2460,11 @@ snapshots:
       - vite
 
   '@astrojs/runtime@0.1.5':
+    dependencies:
+      '@oslojs/encoding': 1.1.0
+      clsx: 2.1.1
+
+  '@astrojs/runtime@0.1.7':
     dependencies:
       '@oslojs/encoding': 1.1.0
       clsx: 2.1.1
@@ -2473,13 +2481,13 @@ snapshots:
       '@astrojs/astro2tsx': 0.1.6
       vscode-jsonrpc: 10.0.2
 
-  '@astrojs/underscore-redirects@1.0.5': {}
+  '@astrojs/underscore-redirects@1.0.6': {}
 
-  '@astrojs/vite-plugin-astro@0.1.8(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))':
+  '@astrojs/vite-plugin-astro@0.1.9(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))':
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
-      '@astrojs/runtime': 0.1.5
+      '@astrojs/runtime': 0.1.7
       common-ancestor-path: 2.0.0
       devalue: 6.0.4
       magic-string: 1.5.3
@@ -3252,14 +3260,14 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
-  astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1):
+  astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
       '@astrojs/markdown-satteri': 0.5.1
-      '@astrojs/runtime': 0.1.5
+      '@astrojs/runtime': 0.1.7
       '@astrojs/telemetry': 3.4.2
-      '@astrojs/vite-plugin-astro': 0.1.8(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
+      '@astrojs/vite-plugin-astro': 0.1.9(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
       '@capsizecss/unpack': 4.0.1
       '@clack/prompts': 1.9.0
       '@oslojs/encoding': 1.1.0
@@ -3922,9 +3930,9 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  starbind@0.4.1(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1)):
+  starbind@0.5.1(astro@7.5.5(@types/node@26.6.12)(yaml@2.9.1)):
     dependencies:
-      astro: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
+      astro: 7.5.5(@types/node@26.6.12)(yaml@2.9.1)
 
   std-env@4.3.0: {}
 
